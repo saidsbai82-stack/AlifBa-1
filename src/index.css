@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer utilities {
+  .font-cairo {
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+  .font-amiri {
+    font-family: 'Amiri', serif;
+  }
+  .font-tajawal {
+    font-family: 'Tajawal', sans-serif;
+  }
+  .font-noto {
+    font-family: 'Noto Naskh Arabic', serif;
+  }
+  .font-readex {
+    font-family: 'Readex Pro', sans-serif;
+  }
+}
+
+html,
+body,
+:fullscreen,
+::backdrop {
+  background-color: #f6f4ec;
+}
+
+body {
+  font-family: 'Noto Naskh Arabic', serif;
+}
+
+/* Custom dashed school notebook baseline */
+.school-baseline {
+  background-image: repeating-linear-gradient(to right, currentColor 0, currentColor 6px, transparent 6px, transparent 12px);
+  background-position: bottom;
+  background-size: 100% 2px;
+  background-repeat: no-repeat;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s infinite ease-in-out;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+  }
+  .print-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: 2px solid #cbd5e1 !important;
+  }
+}
